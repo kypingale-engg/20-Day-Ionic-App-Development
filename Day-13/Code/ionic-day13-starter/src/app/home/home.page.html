@@ -1,0 +1,93 @@
+﻿<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Location Check</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-card>
+    <ion-card-content>
+      <h2>Welcome!</h2>
+      <p>
+        This feature accesses your location only when you request it.
+        Your location is not collected automatically.
+      </p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-content>
+      <h2>Location Permission</h2>
+
+      <p><strong>Permission Status:</strong> {{ status }}</p>
+      <p>{{ message }}</p>
+
+      <ion-button
+        expand="block"
+        (click)="checkLocation()"
+        [disabled]="isLoading">
+
+        @if (isLoading) {
+          <ion-spinner name="crescent"></ion-spinner>
+          Checking...
+        } @else {
+          Check My Location
+        }
+
+      </ion-button>
+
+      @if (errorMessage) {
+        <p class="ion-padding-top">
+          <strong>{{ errorMessage }}</strong>
+        </p>
+      }
+    </ion-card-content>
+  </ion-card>
+
+  @if (latitude !== null && longitude !== null) {
+    <ion-card>
+      <ion-card-content>
+        <h2>Location Details</h2>
+        <p><strong>Latitude:</strong> {{ latitude }}</p>
+        <p><strong>Longitude:</strong> {{ longitude }}</p>
+        <p><strong>Accuracy:</strong> {{ accuracy }} metres</p>
+      </ion-card-content>
+    </ion-card>
+  }
+
+  @if (showFallback) {
+    <ion-card>
+      <ion-card-content>
+        <h2>Manual Location</h2>
+
+        <p>
+          If GPS location is unavailable, enter your city or area manually.
+        </p>
+
+        <ion-input
+          label="Enter your city or area"
+          labelPlacement="floating"
+          fill="outline"
+          [(ngModel)]="manualLocation"
+          placeholder="Example: Amravati">
+        </ion-input>
+
+        <ion-button
+          expand="block"
+          class="ion-margin-top"
+          (click)="saveManualLocation()"
+          [disabled]="!manualLocation.trim()">
+          Save Manual Location
+        </ion-button>
+
+        @if (savedManualLocation) {
+          <p class="ion-margin-top">
+            <strong>Saved Location:</strong> {{ savedManualLocation }}
+          </p>
+        }
+      </ion-card-content>
+    </ion-card>
+  }
+
+</ion-content>
