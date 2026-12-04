@@ -1,0 +1,79 @@
+﻿
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Secure Storage Demo</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-card>
+    <ion-card-content>
+      <h2>Local Storage & Secure Data</h2>
+      <p>
+        Learn how an app saves preferences and clears temporary
+        session data when a user logs out.
+      </p>
+      <p class="info">
+        Never store passwords or authentication tokens in ordinary
+        Preferences storage.
+      </p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-content>
+      <h2>Theme Preference</h2>
+      <p>Current theme: <strong>{{ theme | titlecase }}</strong></p>
+      <p>Choose a theme and save your preference.</p>
+
+      <ion-button expand="block" (click)="saveTheme('light')"
+        [disabled]="isLoading">
+        Save Light Theme
+      </ion-button>
+
+      <ion-button expand="block" color="secondary"
+        (click)="saveTheme('dark')" [disabled]="isLoading">
+        Save Dark Theme
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-content>
+      <h2>Demo Session</h2>
+
+      <p>
+        Session status:
+        <strong>{{ sessionActive ? 'Active' : 'Logged Out' }}</strong>
+      </p>
+
+      @if (sessionActive) {
+        <p class="success">
+          Temporary demo user data is stored.
+        </p>
+
+        <ion-button expand="block" color="danger" (click)="logout()">
+          Logout & Clear Session Data
+        </ion-button>
+      } @else {
+        <p>No active session. Session-related data has been cleared.</p>
+
+        <ion-button expand="block" color="success" (click)="startSession()">
+          Start Demo Session
+        </ion-button>
+      }
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-content>
+      <h2>Storage Status</h2>
+      <p>{{ message }}</p>
+      <p>
+        Your saved theme preference remains available after logout.
+      </p>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>
