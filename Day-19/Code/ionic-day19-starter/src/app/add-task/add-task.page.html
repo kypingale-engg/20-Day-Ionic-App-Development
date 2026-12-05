@@ -1,0 +1,66 @@
+
+<ion-header>
+  <ion-toolbar color="light">
+    <ion-button
+      slot="start"
+      fill="clear"
+      color="medium"
+      (click)="goBack()"
+      [disabled]="isSaving">
+      Cancel
+    </ion-button>
+
+    <ion-title>New Field Task</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="add-task-content">
+  <div class="form-container">
+
+    <div class="form-heading">
+      <p>FIELD OPERATIONS</p>
+      <h1>Create a Task</h1>
+      <span>Add an inspection, equipment check or field visit.</span>
+    </div>
+
+    <div class="form-card">
+
+      <div class="input-group">
+        <ion-input
+          label="Task title"
+          labelPlacement="stacked"
+          placeholder="Enter task title"
+          [(ngModel)]="title"
+          maxlength="80"
+          [disabled]="isSaving">
+        </ion-input>
+      </div>
+
+      <div class="input-group">
+        <ion-textarea
+          label="Description"
+          labelPlacement="stacked"
+          placeholder="Describe your task..."
+          [(ngModel)]="description"
+          rows="5"
+          autoGrow="true"
+          maxlength="300"
+          [disabled]="isSaving">
+        </ion-textarea>
+      </div>
+
+      <ion-text color="danger" *ngIf="errorMessage">
+        <p class="error-message" role="alert">{{ errorMessage }}</p>
+      </ion-text>
+
+      <ion-button
+        expand="block"
+        class="save-button"
+        (click)="saveTask()"
+        [disabled]="isSaving">
+        {{ isSaving ? 'Saving...' : 'Save Task' }}
+      </ion-button>
+
+    </div>
+  </div>
+</ion-content>

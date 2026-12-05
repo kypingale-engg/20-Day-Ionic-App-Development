@@ -1,0 +1,169 @@
+
+<ion-header>
+  <ion-toolbar color="light">
+    <ion-button
+      slot="start"
+      fill="clear"
+      color="medium"
+      (click)="goBack()"
+      [disabled]="isSaving">
+      Back
+    </ion-button>
+
+    <ion-title>Field Visit Details</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="detail-content">
+  <div class="detail-container">
+
+    <!-- Loading -->
+    <div *ngIf="isLoading" class="loading-state">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Loading task details...</p>
+    </div>
+
+    <!-- Task Details -->
+    <div *ngIf="!isLoading && task">
+
+      <div class="detail-heading">
+        <p>FIELD OPERATIONS</p>
+        <h1>Task Details</h1>
+      </div>
+
+      <ion-card class="detail-card">
+        <ion-card-content>
+
+          <p class="field-label">TASK TITLE</p>
+          <h2>{{ task.title }}</h2>
+
+          <div class="divider"></div>
+
+          <p class="field-label">DESCRIPTION</p>
+          <p class="description">{{ task.description || 'No description provided.' }}</p>
+
+          <div class="divider"></div>
+
+          <p class="field-label">STATUS</p>
+          <ion-text [color]="task.completed ? 'success' : 'warning'">
+            <p class="status">
+              {{ task.completed ? 'Completed' : 'Pending' }}
+            </p>
+          </ion-text>
+
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Field Visit Report -->
+      <ion-card class="detail-card">
+        <ion-card-content>
+
+          <h2>Field Visit Report</h2>
+          <p class="description">
+            Record inspection findings and supporting evidence.
+          </p>
+
+          <div class="divider"></div>
+
+          <p class="field-label">VISIT NOTES</p>
+
+          <ion-textarea
+            [(ngModel)]="visitNotes"
+            label="Inspection findings"
+            labelPlacement="stacked"
+            placeholder="Describe the inspection, observations or issues..."
+            rows="5"
+            autoGrow="true"
+            maxlength="1000"
+            [disabled]="isSaving">
+          </ion-textarea>
+
+          <div class="divider"></div>
+
+          <!-- Location -->
+          <p class="field-label">LOCATION</p>
+
+          <ion-button
+            expand="block"
+            fill="outline"
+            (click)="captureLocation()"
+            [disabled]="isGettingLocation || isSaving">
+            {{ isGettingLocation ? 'Getting Location...' : 'Capture Current Location' }}
+          </ion-button>
+
+          <div *ngIf="latitude !== null && longitude !== null" class="location-details">
+            <p><strong>Latitude:</strong> {{ latitude }}</p>
+            <p><strong>Longitude:</strong> {{ longitude }}</p>
+            <p *ngIf="locationAccuracy !== null">
+              <strong>Accuracy:</strong> {{ locationAccuracy | number:'1.0-1' }} metres
+            </p>
+          </div>
+
+          <ion-text color="success" *ngIf="locationMessage">
+            <p>{{ locationMessage }}</p>
+          </ion-text>
+
+          <div class="divider"></div>
+
+          <!-- Photo Evidence -->
+          <p class="field-label">PHOTO EVIDENCE</p>
+
+          <ion-button
+            expand="block"
+            fill="outline"
+            (click)="capturePhoto()"
+            [disabled]="isCapturingPhoto || isSaving">
+            {{ isCapturingPhoto ? 'Opening Camera...' : 'Capture Photo Evidence' }}
+          </ion-button>
+
+          <div *ngIf="photoDataUrl" class="photo-preview">
+            <ion-img
+              [src]="photoDataUrl"
+              alt="Field visit photo evidence">
+            </ion-img>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- Save -->
+          <ion-text color="danger" *ngIf="errorMessage">
+            <p role="alert">{{ errorMessage }}</p>
+          </ion-text>
+
+          <ion-text color="success" *ngIf="successMessage">
+            <p>{{ successMessage }}</p>
+          </ion-text>
+
+          <ion-button
+            expand="block"
+            class="back-button"
+            (click)="saveVisitReport()"
+            [disabled]="isSaving">
+            {{ isSaving ? 'Saving Report...' : 'Save Field Visit Report' }}
+          </ion-button>
+
+        </ion-card-content>
+      </ion-card>
+
+      <ion-button
+        expand="block"
+        fill="clear"
+        (click)="goBack()"
+        [disabled]="isSaving">
+        Back to My Tasks
+      </ion-button>
+
+    </div>
+
+    <!-- Task Not Found -->
+    <div *ngIf="!isLoading && !task" class="empty-detail">
+      <h2>Task not found</h2>
+      <p>{{ errorMessage || 'This task may not exist.' }}</p>
+
+      <ion-button (click)="goBack()">
+        Back to Tasks
+      </ion-button>
+    </div>
+
+  </div>
+</ion-content>
